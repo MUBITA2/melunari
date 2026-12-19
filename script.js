@@ -20,3 +20,27 @@ if (exploreButton) {
     console.log("Welcome to the MELUNARI music world!");
   });
 }
+// MELUNARI Music Player
+const audio = document.getElementById("melunari-audio");
+const trackTitle = document.getElementById("track-title");
+const trackArtist = document.getElementById("track-artist");
+
+const tracks = [
+  {
+    title: "03 May 2020",
+    artist: "Tobias ToBeFree Frei",
+    src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/03may2020-tobefree.mp3"
+  }
+];
+
+let currentTrack = 0;
+
+function loadTrack(index) {
+  const track = tracks[index];
+
+  audio.src = track.src;
+  trackTitle.textContent = track.title;
+  trackArtist.textContent = track.artist;
+}
+
+loadTrack(currentTrack);
