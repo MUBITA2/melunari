@@ -30,6 +30,11 @@ const tracks = [
     title: "03 May 2020",
     artist: "Tobias ToBeFree Frei",
     src: "https://commons.wikimedia.org/wiki/Special:Redirect/file/03may2020-tobefree.mp3"
+  },
+  {
+    title: "Gymnopédie No. 1",
+    artist: "Kevin MacLeod",
+    src: "https://incompetech.com/music/royalty-free/mp3-royaltyfree/Gymnopedie%20No%201.mp3"
   }
 ];
 
