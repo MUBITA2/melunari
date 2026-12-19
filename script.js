@@ -44,3 +44,18 @@ function loadTrack(index) {
 }
 
 loadTrack(currentTrack);
+// Previous and Next music buttons
+const prevButton = document.getElementById("prev-track");
+const nextButton = document.getElementById("next-track");
+
+if (prevButton && nextButton) {
+  prevButton.addEventListener("click", () => {
+    currentTrack = (currentTrack - 1 + tracks.length) % tracks.length;
+    loadTrack(currentTrack);
+  });
+
+  nextButton.addEventListener("click", () => {
+    currentTrack = (currentTrack + 1) % tracks.length;
+    loadTrack(currentTrack);
+  });
+}
