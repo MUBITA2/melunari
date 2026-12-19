@@ -1,0 +1,61 @@
+
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 650">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#36205f"/>
+      <stop offset="55%" stop-color="#172b62"/>
+      <stop offset="100%" stop-color="#10101c"/>
+    </linearGradient>
+    <linearGradient id="headphones" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#c59aff"/>
+      <stop offset="100%" stop-color="#527dff"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="800" height="650" rx="30" fill="url(#bg)"/>
+  <circle cx="590" cy="260" r="190" fill="#8155e8" opacity=".16"/>
+  <circle cx="190" cy="480" r="150" fill="#3e80e8" opacity=".15"/>
+
+  <g opacity=".6" fill="#ffffff">
+    <circle cx="115" cy="120" r="4"/>
+    <circle cx="680" cy="100" r="5"/>
+    <circle cx="720" cy="440" r="3"/>
+    <circle cx="90" cy="350" r="3"/>
+  </g>
+
+  <path d="M270 650 Q290 470 400 455 Q520 450 555 650" fill="#25243e"/>
+  <path d="M335 480 Q390 520 470 480 L520 650 H290Z" fill="#303c76"/>
+
+  <path d="M310 260 Q300 95 430 95 Q570 95 560 270"
+        fill="none" stroke="url(#headphones)" stroke-width="32" stroke-linecap="round"/>
+
+  <path d="M320 245 Q280 300 330 380 Q350 430 410 445 Q490 440 525 360 Q555 290 535 230"
+        fill="#a96e59"/>
+
+  <path d="M320 270 Q300 140 400 145 Q510 130 550 260 Q510 205 475 205 Q400 235 320 270"
+        fill="#171522"/>
+
+  <path d="M350 325 Q370 310 390 325" fill="none" stroke="#281d29" stroke-width="7" stroke-linecap="round"/>
+  <path d="M440 325 Q460 310 480 325" fill="none" stroke="#281d29" stroke-width="7" stroke-linecap="round"/>
+  <path d="M405 350 Q420 365 435 350" fill="none" stroke="#6c3d3a" stroke-width="5" stroke-linecap="round"/>
+
+  <path d="M315 235 Q290 245 305 335 Q320 370 345 345 L340 250Z"
+        fill="url(#headphones)"/>
+  <path d="M540 235 Q565 245 550 335 Q535 370 510 345 L515 250Z"
+        fill="url(#headphones)"/>
+
+  <path d="M375 455 L410 500 L455 455" fill="#a96e59"/>
+  <path d="M390 500 L410 540 L430 500" fill="#ffffff" opacity=".8"/>
+
+  <g fill="#ffffff" opacity=".9">
+    <rect x="80" y="510" width="7" height="35" rx="4"/>
+    <rect x="96" y="490" width="7" height="55" rx="4"/>
+    <rect x="112" y="470" width="7" height="75" rx="4"/>
+    <rect x="128" y="500" width="7" height="45" rx="4"/>
+    <rect x="144" y="480" width="7" height="65" rx="4"/>
+  </g>
+
+  <text x="400" y="600" text-anchor="middle" fill="#ffffff"
+        font-family="Arial" font-size="25" font-weight="bold"
+        letter-spacing="5">MELUNARI</text>
+</svg>
