@@ -64,3 +64,25 @@ if (prevButton && nextButton) {
     loadTrack(currentTrack);
   });
 }
+// MELUNARI Playlist
+const playlistTracks = document.getElementById("playlist-tracks");
+
+if (playlistTracks) {
+  tracks.forEach((track, index) => {
+  const trackItem = document.createElement("div");
+  trackItem.className = "playlist-track";
+
+  trackItem.innerHTML = `
+    <span>${track.title} - ${track.artist}</span>
+    <button type="button">Play</button>
+  `;
+
+  trackItem.querySelector("button").addEventListener("click", () => {
+    currentTrack = index;
+    loadTrack(currentTrack);
+    audio.play();
+  });
+
+  playlistTracks.appendChild(trackItem);
+});
+}
