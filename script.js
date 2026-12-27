@@ -70,7 +70,14 @@ if (audio) {
 }
 
 loadTrack(currentTrack);
-
+// Automatically play the next track when a song ends
+if (audio) {
+  audio.addEventListener("ended", () => {
+    currentTrack = (currentTrack + 1) % tracks.length;
+    loadTrack(currentTrack);
+    playCurrentTrack();
+  });
+}
 // Previous and Next music buttons
 const prevButton = document.getElementById("prev-track");
 const nextButton = document.getElementById("next-track");
