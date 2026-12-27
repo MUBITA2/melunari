@@ -40,15 +40,37 @@ const tracks = [
 
 let currentTrack = 0;
 
+
 function loadTrack(index) {
   const track = tracks[index];
+
+  if (!track || !audio) return;
 
   audio.src = track.src;
   trackTitle.textContent = track.title;
   trackArtist.textContent = track.artist;
+  audio.load();
+}
+
+async function playCurrentTrack() {
+  if (!audio) return;
+
+  try {
+    await audio.play();
+  } catch (error) {
+    trackArtist.textContent = "Playback could not start. Please try again.";
+    console.error("MELUNARI playback error:", error);
+  }
+}
+
+if (audio) {
+  audio.addEventListener("error", () => {
+    trackArtist.textContent = "This track is currently unavailable.";
+  });
 }
 
 loadTrack(currentTrack);
+
 // Previous and Next music buttons
 const prevButton = document.getElementById("prev-track");
 const nextButton = document.getElementById("next-track");
@@ -80,7 +102,7 @@ if (playlistTracks) {
   trackItem.querySelector("button").addEventListener("click", () => {
     currentTrack = index;
     loadTrack(currentTrack);
-    audio.play();
+    playCurrentTrack();
   });
 
   playlistTracks.appendChild(trackItem);
