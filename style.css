@@ -388,3 +388,14 @@ footer h2 {
   white-space: nowrap;
   box-shadow: 0 0 10px rgba(182, 140, 255, 0.2);
 }
+/* MELUNARI Mobile Playlist Layout */
+@media (max-width: 650px) {
+  .playlist-track {
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+
+  .playlist-track > span:first-child {
+    flex: 1 1 100%;
+  }
+}
