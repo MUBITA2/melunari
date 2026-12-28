@@ -342,3 +342,36 @@ footer h2 {
   }
 }
 
+/* MELUNARI Active Playlist Highlight */
+.playlist-track {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 16px;
+  margin-bottom: 10px;
+  background: #1d1d32;
+  border: 1px solid #30304b;
+  border-radius: 12px;
+  transition: all 0.25s ease;
+}
+
+.playlist-track.active {
+  background: linear-gradient(135deg, #30204f, #1c3555);
+  border: 1px solid #b68cff;
+  box-shadow: 0 0 14px rgba(182, 140, 255, 0.2);
+}
+
+.playlist-track.active span {
+  color: #cbaaff;
+  font-weight: bold;
+}
+
+.playlist-track button {
+  background: linear-gradient(135deg, #8155e8, #3e80e8);
+  color: white;
+  border: none;
+  border-radius: 7px;
+  padding: 8px 15px;
+  cursor: pointer;
+}
