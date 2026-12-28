@@ -113,8 +113,24 @@ if (playlistTracks) {
 
   trackItem.innerHTML = `
     <span>${track.title} - ${track.artist}</span>
+    <span class="track-duration">Loading...</span>
     <button type="button">Play</button>
   `;
+    const durationAudio = new Audio();
+
+durationAudio.addEventListener("loadedmetadata", () => {
+  const minutes = Math.floor(durationAudio.duration / 60);
+  const seconds = Math.floor(durationAudio.duration % 60);
+
+  trackItem.querySelector(".track-duration").textContent =
+    `${minutes}:${String(seconds).padStart(2, "0")}`;
+});
+
+durationAudio.addEventListener("error", () => {
+  trackItem.querySelector(".track-duration").textContent = "--:--";
+});
+
+durationAudio.src = track.src;
 trackItem.querySelector("button").addEventListener("click", () => {
   currentTrack = index;
   loadTrack(currentTrack);
