@@ -375,3 +375,16 @@ footer h2 {
   padding: 8px 15px;
   cursor: pointer;
 }
+/* MELUNARI NOW PLAYING Indicator */
+.now-playing {
+  color: #cbaaff;
+  background: linear-gradient(135deg, #30204f, #1c3555);
+  border: 1px solid #b68cff;
+  border-radius: 20px;
+  padding: 5px 10px;
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  white-space: nowrap;
+  box-shadow: 0 0 10px rgba(182, 140, 255, 0.2);
+}
