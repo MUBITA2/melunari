@@ -103,7 +103,22 @@ function updateActivePlaylistTrack() {
   if (!playlistTracks) return;
 
   playlistTracks.querySelectorAll(".playlist-track").forEach((item, index) => {
-    item.classList.toggle("active", index === currentTrack);
+    const isActive = index === currentTrack;
+
+    item.classList.toggle("active", isActive);
+
+    let indicator = item.querySelector(".now-playing");
+
+    if (isActive) {
+      if (!indicator) {
+        indicator = document.createElement("span");
+        indicator.className = "now-playing";
+        indicator.textContent = "NOW PLAYING";
+        item.insertBefore(indicator, item.querySelector("button"));
+      }
+    } else if (indicator) {
+      indicator.remove();
+    }
   });
 }
 if (playlistTracks) {
