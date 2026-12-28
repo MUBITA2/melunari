@@ -74,11 +74,13 @@ loadTrack(currentTrack);
 // Automatically play the next track when a song ends
 if (audio) {
   audio.addEventListener("ended", () => {
-    currentTrack = (currentTrack + 1) % tracks.length;
-    loadTrack(currentTrack);
-updateActivePlaylistTrack();
+    currentTrack = shuffleEnabled
+      ? getRandomTrack()
+      : (currentTrack + 1) % tracks.length;
 
-playCurrentTrack();
+    loadTrack(currentTrack);
+    updateActivePlaylistTrack();
+    playCurrentTrack();
   });
 }
 // Previous and Next music buttons
@@ -92,29 +94,42 @@ if (prevButton && nextButton) {
     updateActivePlaylistTrack();
   });
 nextButton.addEventListener("click", () => {
-  currentTrack = (currentTrack + 1) % tracks.length;
+  currentTrack = shuffleEnabled
+    ? getRandomTrack()
+    : (currentTrack + 1) % tracks.length;
+
   loadTrack(currentTrack);
   updateActivePlaylistTrack();
+  playCurrentTrack();
 });
 }
-// MELUNARI Shuffle Play
+// MELUNARI Shuffle Mode
+let shuffleEnabled = false;
+
 const shuffleButton = document.getElementById("shuffle-track");
 
 if (shuffleButton) {
   shuffleButton.addEventListener("click", () => {
-    if (tracks.length < 2) return;
+    shuffleEnabled = !shuffleEnabled;
 
-    let randomTrack;
-
-    do {
-      randomTrack = Math.floor(Math.random() * tracks.length);
-    } while (randomTrack === currentTrack);
-
-    currentTrack = randomTrack;
-    loadTrack(currentTrack);
-    updateActivePlaylistTrack();
-    playCurrentTrack();
+    shuffleButton.classList.toggle("active", shuffleEnabled);
+    shuffleButton.textContent = shuffleEnabled
+      ? "🔀 Shuffle ON"
+      : "🔀 Shuffle OFF";
   });
+}
+
+// Select a random track different from the current one
+function getRandomTrack() {
+  if (tracks.length < 2) return currentTrack;
+
+  let randomTrack;
+
+  do {
+    randomTrack = Math.floor(Math.random() * tracks.length);
+  } while (randomTrack === currentTrack);
+
+  return randomTrack;
 }
 // MELUNARI Playlist
 const playlistTracks = document.getElementById("playlist-tracks");
