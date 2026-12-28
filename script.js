@@ -70,11 +70,13 @@ if (audio) {
 }
 
 loadTrack(currentTrack);
+updateActivePlaylistTrack();
 // Automatically play the next track when a song ends
 if (audio) {
   audio.addEventListener("ended", () => {
     currentTrack = (currentTrack + 1) % tracks.length;
     loadTrack(currentTrack);
+    updateActivePlaylistTrack();
     playCurrentTrack();
   });
 }
@@ -86,16 +88,23 @@ if (prevButton && nextButton) {
   prevButton.addEventListener("click", () => {
     currentTrack = (currentTrack - 1 + tracks.length) % tracks.length;
     loadTrack(currentTrack);
+    updateActivePlaylistTrack();
   });
-
-  nextButton.addEventListener("click", () => {
-    currentTrack = (currentTrack + 1) % tracks.length;
-    loadTrack(currentTrack);
-  });
+nextButton.addEventListener("click", () => {
+  currentTrack = (currentTrack + 1) % tracks.length;
+  loadTrack(currentTrack);
+  updateActivePlaylistTrack();
+});
 }
 // MELUNARI Playlist
 const playlistTracks = document.getElementById("playlist-tracks");
+function updateActivePlaylistTrack() {
+  if (!playlistTracks) return;
 
+  playlistTracks.querySelectorAll(".playlist-track").forEach((item, index) => {
+    item.classList.toggle("active", index === currentTrack);
+  });
+}
 if (playlistTracks) {
   tracks.forEach((track, index) => {
   const trackItem = document.createElement("div");
@@ -105,12 +114,13 @@ if (playlistTracks) {
     <span>${track.title} - ${track.artist}</span>
     <button type="button">Play</button>
   `;
-
-  trackItem.querySelector("button").addEventListener("click", () => {
-    currentTrack = index;
-    loadTrack(currentTrack);
-    playCurrentTrack();
-  });
+trackItem.querySelector("button").addEventListener("click", () => {
+  currentTrack = index;
+  loadTrack(currentTrack);
+  updateActivePlaylistTrack();
+  playCurrentTrack();
+});
+  
 
   playlistTracks.appendChild(trackItem);
 });
