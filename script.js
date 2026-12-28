@@ -97,6 +97,25 @@ nextButton.addEventListener("click", () => {
   updateActivePlaylistTrack();
 });
 }
+// MELUNARI Shuffle Play
+const shuffleButton = document.getElementById("shuffle-track");
+
+if (shuffleButton) {
+  shuffleButton.addEventListener("click", () => {
+    if (tracks.length < 2) return;
+
+    let randomTrack;
+
+    do {
+      randomTrack = Math.floor(Math.random() * tracks.length);
+    } while (randomTrack === currentTrack);
+
+    currentTrack = randomTrack;
+    loadTrack(currentTrack);
+    updateActivePlaylistTrack();
+    playCurrentTrack();
+  });
+}
 // MELUNARI Playlist
 const playlistTracks = document.getElementById("playlist-tracks");
 function updateActivePlaylistTrack() {
