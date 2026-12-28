@@ -70,14 +70,15 @@ if (audio) {
 }
 
 loadTrack(currentTrack);
-updateActivePlaylistTrack();
+
 // Automatically play the next track when a song ends
 if (audio) {
   audio.addEventListener("ended", () => {
     currentTrack = (currentTrack + 1) % tracks.length;
     loadTrack(currentTrack);
-    updateActivePlaylistTrack();
-    playCurrentTrack();
+updateActivePlaylistTrack();
+
+playCurrentTrack();
   });
 }
 // Previous and Next music buttons
@@ -122,6 +123,8 @@ trackItem.querySelector("button").addEventListener("click", () => {
 });
   
 
-  playlistTracks.appendChild(trackItem);
+    playlistTracks.appendChild(trackItem);
 });
+
+  updateActivePlaylistTrack();
 }
