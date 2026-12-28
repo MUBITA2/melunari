@@ -399,3 +399,10 @@ footer h2 {
     flex: 1 1 100%;
   }
 }
+/* MELUNARI Shuffle Active State */
+#shuffle-track.active {
+  background: linear-gradient(135deg, #b68cff, #8155e8);
+  color: #ffffff;
+  border: 1px solid #d8baff;
+  box-shadow: 0 0 14px rgba(182, 140, 255, 0.4);
+}
